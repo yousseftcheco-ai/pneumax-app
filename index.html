@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>حاسبة المواسير</title>
-<meta name="claude:search" content="حاسبة مواسير السلندر الهوائي: تختار الماركة (XCPC، YongYi، Pneumax، Shako، AZ) ثم النوع ثم القطر وتكتب المشوار، فيطلع طول الماسورة = زيرو الماسورة + المشوار. جداول الزيرو قابلة للتعديل من داخل الأبلكيشن. Pneumatic cylinder tube length calculator.">
+<meta name="claude:search" content="حاسبة مواسير السلندر الهوائي: تختار الماركة (XCPC، YongYi، Pneumax، Shako، AZ، Airtac) ثم النوع ثم القطر وتكتب المشوار، فيطلع طول الماسورة = زيرو الماسورة + المشوار. جداول الزيرو قابلة للتعديل من داخل الأبلكيشن. Pneumatic cylinder tube length calculator.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -127,7 +127,8 @@ const DEFAULT={
     // ميكرو Shako (PCL): الزيرو = L3 من الكتالوج
     'بساتم ميكرو ألمونيوم':{20:36,25:37.5,32:47,40:49}},
   // AZ (ISO6431): الزيرو = R − 2×H
-  AZ:{'عادي':{32:43,40:49,50:46,63:59,80:60,100:68,125:78}}
+  AZ:{'عادي':{32:43,40:49,50:46,63:59,80:60,100:68,125:78}},
+  Airtac:{XLR:blank(),XG:blank()}
 };
 const ORDER=Object.keys(DEFAULT);
 const KEY='tubes-data-v1',SKEY='tubes-sel-v1';
