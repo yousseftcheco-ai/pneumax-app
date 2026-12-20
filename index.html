@@ -129,7 +129,9 @@ const DEFAULT={
   // AZ (ISO6431): الزيرو = R − 2×H
   AZ:{'عادي':{32:43,40:49,50:46,63:59,80:60,100:68,125:78}},
   // Airtec XLR: الزيرو = ZB − WH − 2×L5
-  Airtec:{XLR:{63:68,80:63,100:64,125:90.5},XG:blank()}
+  Airtec:{XLR:{63:68,80:63,100:64,125:90.5},
+    // Airtec XG: الزيرو = L8 − 2×G
+    XG:{160:89.5,200:90,250:92,320:106}}
 };
 const ORDER=Object.keys(DEFAULT);
 const KEY='tubes-data-v1',SKEY='tubes-sel-v1';
