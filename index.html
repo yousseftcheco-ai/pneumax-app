@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>حاسبة المواسير</title>
-<meta name="claude:search" content="حاسبة مواسير السلندر الهوائي: تختار الماركة (XCPC، YongYi، Pneumax، Shako، AZ، Airtac) ثم النوع ثم القطر وتكتب المشوار، فيطلع طول الماسورة = زيرو الماسورة + المشوار. جداول الزيرو قابلة للتعديل من داخل الأبلكيشن. Pneumatic cylinder tube length calculator.">
+<meta name="claude:search" content="حاسبة مواسير السلندر الهوائي: تختار الماركة (XCPC، YongYi، Pneumax، Shako، AZ، Airtec) ثم النوع ثم القطر وتكتب المشوار، فيطلع طول الماسورة = زيرو الماسورة + المشوار. جداول الزيرو قابلة للتعديل من داخل الأبلكيشن. Pneumatic cylinder tube length calculator.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -128,7 +128,8 @@ const DEFAULT={
     'بساتم ميكرو ألمونيوم':{20:36,25:37.5,32:47,40:49}},
   // AZ (ISO6431): الزيرو = R − 2×H
   AZ:{'عادي':{32:43,40:49,50:46,63:59,80:60,100:68,125:78}},
-  Airtac:{XLR:blank(),XG:blank()}
+  // Airtec XLR: الزيرو = ZB − WH − 2×L5
+  Airtec:{XLR:{63:68,80:63,100:64,125:90.5},XG:blank()}
 };
 const ORDER=Object.keys(DEFAULT);
 const KEY='tubes-data-v1',SKEY='tubes-sel-v1';
@@ -139,6 +140,8 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 let data,sel;
 try{data=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 data=Object.assign(clone(DEFAULT),data||{});
+// الاسم القديم Airtac اتصلّح لـ Airtec
+if(data.Airtac&&Object.values(data.Airtac).every(t=>Object.values(t).every(v=>v==null)))delete data.Airtac;
 // نوع 'عادي' فاضي اتشال من ماركة بقى ليها أنواع
 for(const b in DEFAULT){const n=data[b]?.['عادي'];if(n&&!DEFAULT[b]['عادي']&&Object.values(n).every(v=>v==null))delete data[b]['عادي']}
 // أي خانة فاضية عند المستخدم وليها رقم في الجدول الأصلي تتملي منه
