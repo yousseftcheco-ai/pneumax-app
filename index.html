@@ -65,9 +65,21 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
 .btn.del{background:transparent;color:#c0392b;border:1.5px solid #c0392b}
 .tbox{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:14px}
 .tbox h3{margin:0 0 8px;font-size:16px}
+#splash{position:fixed;inset:0;z-index:50;background:#eeede8;color:#0d1f3c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:calc(env(safe-area-inset-top) + 24px) 24px calc(env(safe-area-inset-bottom) + 32px);text-align:center}
+#splash[hidden]{display:none}
+#splash img{width:min(88vw,460px);height:auto;display:block}
+#splash p{margin:0;font-size:22px;font-weight:800}
+#splash p small{display:block;font-size:15px;font-weight:600;color:#5b6170;margin-top:4px}
+#next{border:0;border-radius:16px;background:#1b2f6b;color:#fff;font-weight:800;font-size:20px;min-height:56px;padding:0 48px;margin-top:8px}
+#next:focus-visible{outline:3px solid #c62828;outline-offset:3px}
 </style>
 </head>
 <body>
+<section id="splash" aria-label="الشاشة الافتتاحية">
+  <img src="logo.jpg" alt="Norjo Aahel" width="900" height="575">
+  <p>نورجو عاهل<small>حاسبة المواسير</small></p>
+  <button id="next">التالي</button>
+</section>
 <header><div class="wrap">
   <div class="hl"><button class="hbtn" id="back" hidden aria-label="رجوع">→</button><h1 id="ttl">حاسبة المواسير<small>اختار الماركة</small></h1></div>
   <button class="hbtn" id="edit" hidden>الجدول</button>
@@ -259,6 +271,7 @@ $('tadd').onclick=()=>{
   sel.type[sel.brand]=n;$('tname').value='';saveData();buildForm();render();
 };
 
+$('next').onclick=()=>{$('splash').hidden=true};
 route();
 if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 }
