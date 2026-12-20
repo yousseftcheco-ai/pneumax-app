@@ -117,7 +117,7 @@ const blank=()=>Object.fromEntries(BORES.map(b=>[b,null]));
 const DEFAULT={
   // XCPC SI و SC والميكرو (MAL): الزيرو = C − 2×G من الكتالوج
   XCPC:{SI:{32:39,40:47,50:45,63:58,80:58,100:66,125:68,160:80,200:78},SC:{32:38,40:38,50:38,63:41,80:41,100:42,125:39,160:50,200:50},DNC:blank(),'بساتم ميكرو ألمونيوم':{16:36,20:38,25:38,32:38,40:48}},
-  YongYi:{'عادي':blank()},
+  YongYi:{SI:blank(),SC:blank(),DNC:blank()},
   Pneumax:{'عادي':{32:44,40:47,50:47,63:49,80:56,100:58,125:70,160:82,200:82}},
   Shako:{'عادي':blank()},
   AZ:{'عادي':blank()}
@@ -131,6 +131,8 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 let data,sel;
 try{data=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 data=Object.assign(clone(DEFAULT),data||{});
+// نوع 'عادي' فاضي اتشال من ماركة بقى ليها أنواع
+for(const b in DEFAULT){const n=data[b]?.['عادي'];if(n&&!DEFAULT[b]['عادي']&&Object.values(n).every(v=>v==null))delete data[b]['عادي']}
 // أي خانة فاضية عند المستخدم وليها رقم في الجدول الأصلي تتملي منه
 for(const b in DEFAULT)for(const t in DEFAULT[b])if(!data[b][t]&&!(localStorage.getItem('tubes-del-'+b+'|'+t)))data[b][t]=clone(DEFAULT[b][t]);
 for(const b in DEFAULT)for(const t in DEFAULT[b])if(data[b]?.[t])for(const d in DEFAULT[b][t])if(data[b][t][d]==null&&DEFAULT[b][t][d]!=null)data[b][t][d]=DEFAULT[b][t][d];
