@@ -153,8 +153,8 @@ const PDEF={
  125:{a:['M22×1.5',36],b:['Ø20',60],c:['Ø32',82],d:['M27×2',63]},
  160:{a:['M27×2',41],b:['Ø27',70],c:['Ø40',106],d:['M36×2',72]},
  200:{a:['M27×2',41],b:['Ø27',70],c:['Ø40',121],d:['M36×2',72]}};
-const PKEY='pneumax-parts-v2';
-function rodZero(b){const P=parts[b];return P?['a','b','c','d'].reduce((t,k)=>t+(+P[k][1]),0):data[b][2]}
+const PKEY='pneumax-parts-v3';
+function rodZero(b){return data[b][2]}
 let parts;try{parts=JSON.parse(localStorage.getItem(PKEY))}catch(e){}
 parts=Object.assign(JSON.parse(JSON.stringify(PDEF)),parts||{});
 function draw(){
@@ -179,7 +179,7 @@ function draw(){
   o+=`<text x="${W-pad}" y="${y2-30}" text-anchor="end" font-size="14" font-weight="800" fill="currentColor">العمود · ${f(R)} مم</text>`;
   const bh=46,nh=36,yc=y2+bh/2;
   if(P){
-    const A=+P.a[1],B=+P.b[1],D=+P.d[1],body=+P.c[1],BL=body+S;
+    const A=+P.a[1],B=+P.b[1],D=+P.d[1],body=rz-A-B-D,BL=body+S;
     const xs=[0,A,A+B,A+B+BL,R];
     const seg=(i,h,fill)=>`<rect x="${x(xs[i])}" y="${yc-h/2}" width="${(xs[i+1]-xs[i])*k}" height="${h}" fill="${fill}" stroke="#222" stroke-width="1.5"/>`;
     const lab=(i,t,c,y)=>`<text x="${(x(xs[i])+x(xs[i+1]))/2}" y="${y}" text-anchor="middle" font-size="12" font-weight="700" fill="${c}">${esc(t)}</text>`;
@@ -201,13 +201,13 @@ function draw(){
   const pf=$('pform');if(pf&&pf.dataset.b!=String(sel.bore)){pf.dataset.b=sel.bore;const q=P||{a:['',''],b:['',''],c:['Ø'+f(rd),''],d:['','']};
     pf.innerHTML=`<summary>${P?'عدّل':'دخّل'} أجزاء العمود لـ Ø${sel.bore}</summary>
     <div class="row hd"><span></span><span class="rh">المقاس</span><span class="rh">الطول</span><span></span></div>
-    ${[['a','السنّ الخلفي'],['b','الخلخلة'],['c','النص (بدون مشوار)'],['d','السنّ الأمامي']].map(([k2,n])=>`<div class="row"><label>${n}</label><input id="ps-${k2}" value="${esc(q[k2][0])}" placeholder="M20×1.5"><input id="pl-${k2}" type="number" inputmode="decimal" value="${esc(q[k2][1])}"><span></span></div>`).join('')}
-    <p class="rh" style="text-align:start">النص هو الجزء الوحيد اللي بيطول مع المشوار</p>
+    ${[['a','السنّ الخلفي'],['b','الخلخلة'],['c','النص (بدون مشوار)'],['d','السنّ الأمامي']].map(([k2,n])=>`<div class="row"><label>${n}</label><input id="ps-${k2}" value="${esc(q[k2][0])}" placeholder="M20×1.5"><input id="pl-${k2}" type="number" inputmode="decimal" value="${k2==='c'?(P?f(rz-P.a[1]-P.b[1]-P.d[1]):''):esc(q[k2][1])}" ${k2==='c'?'readonly placeholder="تلقائي"':''}><span></span></div>`).join('')}
+    <p class="rh" style="text-align:start">النص بيتحسب لوحده = زيرو العمود من الجدول (${f(rz)}) − باقي الأجزاء، وهو الوحيد اللي بيطول مع المشوار</p>
     <div class="acts"><button class="btn" id="psave">حفظ</button>${P?'<button class="btn sec" id="pdel">مسح</button>':''}</div>`;
     pf.open=false;}
 }
 document.addEventListener('click',e=>{
-  if(e.target.id==='psave'){const o={};for(const k2 of['a','b','c','d']){const l=$('pl-'+k2).value.trim();if(l===''||!isFinite(+l))return;o[k2]=[$('ps-'+k2).value.trim(),+l]}
+  if(e.target.id==='psave'){const o={};for(const k2 of['a','b','c','d']){const l=k2==='c'?'0':$('pl-'+k2).value.trim();if(l===''||!isFinite(+l))return;o[k2]=[$('ps-'+k2).value.trim(),+l]}
     parts[sel.bore]=o;try{localStorage.setItem(PKEY,JSON.stringify(parts))}catch(e){};$('pform').dataset.b='';draw()}
   if(e.target.id==='pdel'){delete parts[sel.bore];try{localStorage.setItem(PKEY,JSON.stringify(parts))}catch(e){};$('pform').dataset.b='';draw()}
 });
