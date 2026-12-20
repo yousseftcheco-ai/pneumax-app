@@ -3,245 +3,244 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>حاسبة Pneumax</title>
-<meta name="claude:search" content="حاسبة سلندر هوائي (Pneumax): تختار قطر السلندر وتكتب المشوار، فيطلع طول الماسورة وطول العمود وقطر العمود فوراً من جدول الزيرو. الجدول قابل للتعديل من داخل الأبلكيشن. Pneumatic cylinder piston rod length calculator.">
+<title>حاسبة المواسير</title>
+<meta name="claude:search" content="حاسبة مواسير السلندر الهوائي: تختار الماركة (XCPC، YongYi، Pneumax، Shako، AZ) ثم النوع ثم القطر وتكتب المشوار، فيطلع طول الماسورة = زيرو الماسورة + المشوار. جداول الزيرو قابلة للتعديل من داخل الأبلكيشن. Pneumatic cylinder tube length calculator.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Pneumax">
+<meta name="apple-mobile-web-app-title" content="المواسير">
 <meta name="theme-color" content="#00463c">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140f);--ink:light-dark(#0d1f1a,#eef6ec);--mut:light-dark(#5b6b66,#9fb3ab);--line:light-dark(#dfe7e3,#1d332c);--card:light-dark(#f4f8f6,#0b231c);--g:#00463c;--lime:#e6f5c8;--cor:#ff6f59;--c1:#e8ad43;--c2:#4f9e8c;--c3:#2f62a8;--c4:#d9603f}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140f);--ink:light-dark(#0d1f1a,#eef6ec);--mut:light-dark(#5b6b66,#9fb3ab);--line:light-dark(#dfe7e3,#1d332c);--card:light-dark(#f4f8f6,#0b231c);--g:#00463c;--lime:#e6f5c8;--cor:#ff6f59;--c1:#e8ad43;--c2:#4f9e8c;--c3:#2f62a8}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"SF Arabic","Geeza Pro",system-ui,sans-serif;overflow-x:clip}
 header{background:var(--g);color:#fff;padding:calc(env(safe-area-inset-top) + 14px) 16px 18px}
 .wrap{max-width:720px;margin:0 auto;padding-inline:16px}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0}
-h1{font-size:26px;line-height:1.1;margin:0}
-h1 small{display:block;font-size:14px;font-weight:500;color:var(--lime);margin-top:4px}
+.hl{display:flex;align-items:center;gap:10px}
+h1{font-size:24px;line-height:1.1;margin:0}
+h1 small{display:block;font-size:14px;font-weight:500;color:var(--lime);margin-top:4px;direction:ltr;text-align:right}
 h2{font-size:19px;margin:22px 0 10px}
 h2 small{color:var(--mut);font-weight:500;font-size:14px}
 button{font:inherit;color:inherit;cursor:pointer}
 .hbtn{background:rgba(255,255,255,.14);border:0;border-radius:12px;padding:10px 14px;color:#fff;min-height:44px;font-weight:600}
+.hbtn[hidden]{display:none}
+.brands{display:grid;gap:12px;margin-top:22px}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:76px;padding:14px 18px;border:1.5px solid var(--line);background:var(--card);border-radius:18px;text-align:start}
+.brand b{font-size:26px;direction:ltr}
+.brand span{color:var(--mut);font-size:14px;direction:ltr}
+.brand:active{background:var(--g);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.types{display:flex;flex-wrap:wrap;gap:8px}
+.types .chip{padding:0 18px;flex:1 1 0}
 .chip{min-height:52px;border:1.5px solid var(--line);background:var(--card);border-radius:14px;font-size:19px;font-weight:700;direction:ltr}
 .chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.chip.ty[aria-pressed=true]{background:var(--c3);border-color:var(--c3)}
 .chip.st[aria-pressed=true]{background:var(--c1);border-color:var(--c1);color:#1d1400}
-.chip.nodata{opacity:.55}
-.chip:focus-visible,input:focus-visible,.hbtn:focus-visible{outline:3px solid var(--cor);outline-offset:2px}
+.chip.nodata{opacity:.5;border-style:dashed}
+.chip:focus-visible,input:focus-visible,.hbtn:focus-visible,.brand:focus-visible{outline:3px solid var(--cor);outline-offset:2px}
 #stroke{width:100%;font:700 40px/1 system-ui;text-align:center;padding:12px;border:2px solid var(--g);border-radius:16px;background:var(--bg);color:var(--ink);margin-bottom:10px}
-.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:22px}
-.big{border-radius:18px;padding:16px;color:#fff;text-align:center}
-.big.t{background:var(--g)}.big.v{background:var(--c3)}
-.big b{display:block;font-size:clamp(30px,10vw,46px);line-height:1.1;direction:ltr;white-space:nowrap}
-.big b i{font-size:18px;font-style:normal;font-weight:600}
-.big span{font-size:14px;opacity:.9}
-.parts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
-.part{border:1.5px solid var(--line);border-radius:16px;padding:12px;background:var(--card)}
-.part h3{margin:0;font-size:16px;display:flex;align-items:center;gap:6px}
-.part h3 s{width:12px;height:12px;border-radius:3px;display:inline-block}
-.part p{margin:2px 0 0;color:var(--mut);font-size:14px;direction:ltr;text-align:right}
-.part b{display:block;font-size:30px;direction:ltr;text-align:right}
-.part b i{font-size:15px;font-style:normal;color:var(--mut)}
-.bar{display:flex;direction:ltr;margin:18px 0 6px;height:46px;align-items:center}
-.bar div{height:100%;border:1px solid rgba(0,0,0,.35)}
-.bar div.r{height:70%}
-.lbl{display:flex;direction:ltr;font-weight:700;font-size:14px}
-.lbl span{text-align:center;overflow:hidden;white-space:nowrap}
-.warn{background:#fff1ee;color:#7a2111;border:1.5px solid var(--cor);border-radius:14px;padding:12px;margin-top:18px}
+.big{border-radius:18px;padding:16px;color:#fff;text-align:center;background:var(--g);margin-top:22px}
+.big b{display:block;font-size:clamp(40px,14vw,60px);line-height:1.1;direction:ltr;white-space:nowrap}
+.big b i{font-size:20px;font-style:normal;font-weight:600}
+.big span{font-size:15px;opacity:.9}
+.viz{margin-top:14px;border:1.5px solid var(--line);border-radius:16px;padding:10px;background:var(--card)}
+#svg{width:100%;display:block;direction:ltr;overflow:visible}
+.empty{background:light-dark(#fff1ee,#2a120c);color:light-dark(#7a2111,#ffc9bd);border:1.5px solid var(--cor);border-radius:14px;padding:14px;margin-top:22px}
+.empty .btn{margin-top:10px}
 footer{color:var(--mut);font-size:13px;padding:24px 16px calc(env(safe-area-inset-bottom) + 24px);text-align:center}
-/* data editor */
-dialog{border:0;border-radius:20px;padding:0;width:min(680px,94vw);max-height:90vh;background:var(--bg);color:var(--ink)}
+dialog{border:0;border-radius:20px;padding:0;width:min(560px,94vw);max-height:90vh;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.5)}
-.dh{position:sticky;top:0;background:var(--g);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
-.dh h2{margin:0;font-size:18px}
+.dh{position:sticky;top:0;background:var(--g);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;z-index:1}
+.dh h2{margin:0;font-size:18px;direction:ltr}
 .db{padding:12px 16px 20px}
-fieldset{border:1.5px solid var(--line);border-radius:14px;margin:0 0 12px;padding:10px 12px}
-legend{font-weight:800;font-size:18px;direction:ltr;padding:0 6px}
-.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;align-items:center;margin-top:6px}
-.row label{font-size:14px;font-weight:600}
-.row input{width:100%;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);direction:ltr;text-align:center;min-height:44px}
-.rh{font-size:12px;color:var(--mut);text-align:center}
-.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;margin-top:6px}
+.row input,.ti{width:100%;font-size:16px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);direction:ltr;text-align:center;min-height:44px}
+.rh{font-size:13px;color:var(--mut);text-align:center}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .btn{border:0;border-radius:12px;padding:12px 16px;font-weight:700;min-height:44px;background:var(--g);color:#fff}
 .btn.sec{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
-.viz{margin-top:18px;border:1.5px solid var(--line);border-radius:16px;padding:10px;background:var(--card)}#svg{width:100%;display:block;direction:ltr;overflow:visible}.key{display:flex;gap:16px;justify-content:center;font-size:14px;font-weight:700;flex-wrap:wrap}.pf{margin-top:10px;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}.pf summary{font-weight:700;cursor:pointer;min-height:32px}.key s{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
-@media(max-width:380px){.big b{font-size:38px}.chip{font-size:16px}}
+.btn.del{background:transparent;color:#c0392b;border:1.5px solid #c0392b}
+.tbox{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:14px}
+.tbox h3{margin:0 0 8px;font-size:16px}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <h1>حاسبة الماسورة والعمود<small>Pneumax</small></h1>
-  <button class="hbtn" id="edit">الجدول</button>
+  <div class="hl"><button class="hbtn" id="back" hidden aria-label="رجوع">→</button><h1 id="ttl">حاسبة المواسير<small>اختار الماركة</small></h1></div>
+  <button class="hbtn" id="edit" hidden>الجدول</button>
 </div></header>
 
 <main class="wrap">
-  <h2>1) اختار قطر السلندر</h2>
-  <div class="grid" id="bores"></div>
-
-  <h2>2) اكتب المشوار <small>(مم)</small></h2>
-  <input id="stroke" type="number" inputmode="decimal" min="0" value="100" aria-label="المشوار بالمليمتر">
-  <div class="grid" id="strokes"></div>
-
-  <div id="out"></div>
+  <section id="home">
+    <div class="brands" id="brands"></div>
+  </section>
+  <section id="calc" hidden>
+    <div id="typeBox"><h2>1) اختار النوع</h2><div class="types" id="types"></div></div>
+    <h2><span class="n"></span>اختار قطر السلندر</h2>
+    <div class="grid" id="bores"></div>
+    <h2><span class="n"></span>اكتب المشوار <small>(مم)</small></h2>
+    <input id="stroke" type="number" inputmode="decimal" min="0" value="100" aria-label="المشوار بالمليمتر">
+    <div class="grid" id="strokes"></div>
+    <div id="out"></div>
+  </section>
 </main>
 <footer>يشتغل من غير نت بعد أول فتح · البيانات تتحفظ على الموبايل</footer>
 
 <dialog id="dlg">
-  <div class="dh"><h2>جدول Pneumax</h2><button class="hbtn" id="close">قفل</button></div>
+  <div class="dh"><h2 id="dttl"></h2><button class="hbtn" id="close">قفل</button></div>
   <div class="db">
-    <p style="margin-top:0;color:var(--mut);font-size:14px">طول الماسورة = زيرو الماسورة + المشوار · طول العمود = زيرو العمود + المشوار</p>
-    <div class="row hd"><span class="rh">القطر</span><span class="rh">زيرو الماسورة</span><span class="rh">قطر العمود</span><span class="rh">زيرو العمود</span></div>
+    <div class="tbox">
+      <h3>الأنواع</h3>
+      <div class="row"><input class="ti" id="tname" placeholder="اسم النوع (مثلاً SI)" aria-label="اسم النوع"><button class="btn" id="tadd">زوّد نوع</button></div>
+      <div class="acts" id="tacts"></div>
+    </div>
+    <p style="margin:0;color:var(--mut);font-size:14px">طول الماسورة = زيرو الماسورة + المشوار</p>
+    <div class="row"><span class="rh">القطر</span><span class="rh">زيرو الماسورة</span></div>
     <div id="form"></div>
     <div class="acts">
       <button class="btn" id="save">حفظ</button>
-      <button class="btn sec" id="reset">رجّع الجدول الأصلي</button>
+      <button class="btn sec" id="addrow">زوّد سطر</button>
+      <button class="btn sec" id="reset">رجّع الأصلي</button>
     </div>
   </div>
 </dialog>
 
 <script>
 {
-// القطر: [زيرو الماسورة, قطر العمود, زيرو العمود]
-const DEFAULT={32:[44,12,120.5],40:[47,16,136],50:[47,20,152],63:[49,20,164.5],80:[56,25,186.5],100:[58,25,201.5],125:[70,32,246],160:[82,40,289],200:[82,40,304]};
+const BORES=[32,40,50,63,80,100,125,160,200];
 const STROKES=[25,50,80,100,125,160,200,250,300];
-const KEY='pneumax-table-v1',SKEY='pneumax-sel-v2';
+const blank=()=>Object.fromEntries(BORES.map(b=>[b,null]));
+// الماركة → النوع → {القطر: زيرو الماسورة}. null = لسه ما اتدخلش
+const DEFAULT={
+  XCPC:{SI:blank(),SC:blank(),DNC:blank()},
+  YongYi:{'عادي':blank()},
+  Pneumax:{'عادي':{32:44,40:47,50:47,63:49,80:56,100:58,125:70,160:82,200:82}},
+  Shako:{'عادي':blank()},
+  AZ:{'عادي':blank()}
+};
+const ORDER=Object.keys(DEFAULT);
+const KEY='tubes-data-v1',SKEY='tubes-sel-v1';
 const $=i=>document.getElementById(i);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const f=n=>Number.isInteger(n)?String(n):n.toFixed(1);
+const f=n=>Number.isInteger(n)?String(n):(+n.toFixed(2)).toString();
+const clone=o=>JSON.parse(JSON.stringify(o));
 let data,sel;
 try{data=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!data)data=JSON.parse(JSON.stringify(DEFAULT));
+data=Object.assign(clone(DEFAULT),data||{});
 try{sel=JSON.parse(localStorage.getItem(SKEY))}catch(e){}
-sel=sel||{bore:100,stroke:100};
-if(!data[sel.bore])sel.bore=+Object.keys(data)[0];
+sel=Object.assign({brand:null,type:{},bore:{},stroke:100},sel||{});
+const saveData=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}};
+const saveSel=()=>{try{localStorage.setItem(SKEY,JSON.stringify(sel))}catch(e){}};
 $('stroke').value=sel.stroke;
+
+const types=b=>Object.keys(data[b]||{});
+const curType=()=>{const t=types(sel.brand);if(!t.includes(sel.type[sel.brand]))sel.type[sel.brand]=t[0];return sel.type[sel.brand]};
+const table=()=>data[sel.brand]?.[curType()]||{};
+const bk=()=>sel.brand+'|'+curType();
+const curBore=()=>{const tb=table(),bs=Object.keys(tb).map(Number);let b=sel.bore[bk()];if(!bs.includes(b))b=bs.find(x=>tb[x]!=null)??bs[0];sel.bore[bk()]=b;return b};
+const filled=b=>Object.values(data[b]).reduce((n,t)=>n+Object.values(t).filter(v=>v!=null).length,0);
+
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  sel.brand=data[h]?h:null;saveSel();
+  const inCalc=!!sel.brand;
+  $('home').hidden=inCalc;$('calc').hidden=!inCalc;$('back').hidden=!inCalc;$('edit').hidden=!inCalc;
+  if(!inCalc){
+    $('ttl').innerHTML='حاسبة المواسير<small>اختار الماركة</small>';
+    $('brands').innerHTML=ORDER.concat(Object.keys(data).filter(b=>!ORDER.includes(b))).map(b=>{
+      const t=types(b),n=filled(b);
+      return `<button class="brand" data-brand="${esc(b)}"><b>${esc(b)}</b><span>${t.length>1?esc(t.join(' · ')):''}${n?'':(t.length>1?' — ':'')+'<span dir="rtl">الجدول فاضي</span>'}</span></button>`}).join('');
+  }else render();
+}
 
 function render(){
   sel.stroke=Math.max(0,+$('stroke').value||0);
-  try{localStorage.setItem(SKEY,JSON.stringify(sel))}catch(e){}
-  const bores=Object.keys(data).map(Number).sort((a,b)=>a-b);
-  $('bores').innerHTML=bores.map(b=>`<button class="chip" data-b="${b}" aria-pressed="${b===sel.bore}">Ø${b}</button>`).join('');
+  const ts=types(sel.brand),t=curType(),multi=ts.length>1;
+  $('ttl').innerHTML=`${esc(sel.brand)}<small>${multi?esc(t):'حاسبة المواسير'}</small>`;
+  $('typeBox').hidden=!multi;
+  document.querySelectorAll('#calc h2 .n').forEach((s,i)=>s.textContent=(i+(multi?2:1))+') ');
+  $('types').innerHTML=ts.map(x=>`<button class="chip ty" data-t="${esc(x)}" aria-pressed="${x===t}">${esc(x)}</button>`).join('');
+  const tb=table(),bs=Object.keys(tb).map(Number).sort((a,b)=>a-b),B=curBore();
+  $('bores').innerHTML=bs.map(b=>`<button class="chip${tb[b]==null?' nodata':''}" data-b="${b}" aria-pressed="${b===B}">Ø${b}</button>`).join('');
   $('strokes').innerHTML=STROKES.map(s=>`<button class="chip st" data-s="${s}" aria-pressed="${s===sel.stroke}">${s}</button>`).join('');
-  const d=data[sel.bore];if(!d){$('out').innerHTML='';return}
-  const [tz,rd]=d,rz=rodZero(sel.bore),S=sel.stroke,T=tz+S,R=rz+S;
-  $('out').innerHTML=`<div class="res">
-    <div class="big t"><span>طول الماسورة</span><b>${f(T)} <i>مم</i></b><span>زيرو ${f(tz)} + مشوار ${f(S)}</span></div>
-    <div class="big v"><span>طول العمود</span><b>${f(R)} <i>مم</i></b><span>زيرو ${f(rz)} + مشوار ${f(S)}</span></div>
-  </div>
-  <div class="parts">
-    <div class="part"><h3><s style="background:var(--c1)"></s>قطر السلندر</h3><b>Ø${sel.bore}</b></div>
-    <div class="part"><h3><s style="background:var(--c2)"></s>قطر العمود</h3><b>Ø${f(rd)}</b></div>
-  </div>
-  <div class="viz"><svg id="svg" role="img" aria-label="رسمة الماسورة والعمود"></svg>
-    <div class="key"><span><s style="background:var(--c2)"></s>زيرو الماسورة</span><span><s style="background:var(--c1)"></s>المشوار (متغير)</span></div></div>
-  <details class="pf" id="pform"></details>`;
-  draw();
+  saveSel();
+  const z=tb[B],S=sel.stroke;
+  if(B==null){$('out').innerHTML=`<div class="empty">مفيش أقطار في الجدول ده.<br><button class="btn" data-open>افتح الجدول</button></div>`;return}
+  if(z==null){$('out').innerHTML=`<div class="empty">زيرو الماسورة لـ <b dir="ltr">Ø${B}</b> في <b dir="ltr">${esc(sel.brand)}${multi?' '+esc(t):''}</b> لسه ما اتدخلش.<br><button class="btn" data-open>دخّله من الجدول</button></div>`;return}
+  const T=z+S;
+  $('out').innerHTML=`<div class="big"><span>طول الماسورة · Ø${B}</span><b>${f(T)} <i>مم</i></b><span>زيرو ${f(z)} + مشوار ${f(S)}</span></div>
+  <div class="viz"><svg id="svg" role="img" aria-label="رسمة طول الماسورة"></svg></div>`;
+  draw(z,S);
 }
 
-// تفاصيل أجزاء العمود لكل قطر: سنّ أول، رقبة، سنّ أخير. جسم العمود = زيرو العمود - الباقي
-// أجزاء العمود: a سنّ أول، b رقبة، c جسم العمود (أساسه قبل المشوار)، d سنّ أخير
-const PDEF={
- 32:{a:['M8×1.25',20],b:['Ø8',43],c:['Ø12',40],d:['M10×1.25',22]},
- 40:{a:['M10×1.5',23],b:['Ø10',49],c:['Ø16',40],d:['M12×1.25',24]},
- 50:{a:['M10×1.5',24],b:['Ø10',48],c:['Ø20',48],d:['M16×1.5',32]},
- 80:{a:['M16×1.5',31],b:['Ø16',61],c:['Ø25',95],d:['M20×1.5',40]},
- 100:{a:['M20×1.5',35],b:['Ø20',69],c:['Ø25',74],d:['M20×1.5',24]},
- 125:{a:['M22×1.5',36],b:['Ø20',60],c:['Ø32',82],d:['M27×2',63]},
- 160:{a:['M27×2',41],b:['Ø27',70],c:['Ø40',106],d:['M36×2',72]},
- 200:{a:['M27×2',41],b:['Ø27',70],c:['Ø40',121],d:['M36×2',72]}};
-const PKEY='pneumax-parts-v3';
-function rodZero(b){return data[b][2]}
-let parts;try{parts=JSON.parse(localStorage.getItem(PKEY))}catch(e){}
-parts=Object.assign(JSON.parse(JSON.stringify(PDEF)),parts||{});
-function draw(){
-  const svg=$('svg');if(!svg)return;const d=data[sel.bore];if(!d)return;
-  const W=svg.clientWidth||340,[tz,rd]=d,rz=rodZero(sel.bore),S=sel.stroke,T=tz+S,R=rz+S,M=Math.max(T,R);
-  const pad=14,k=(W-2*pad)/M,x=v=>pad+v*k;
-  const dim=(y,a,b,t,c,fs)=>`<line x1="${x(a)+2}" y1="${y}" x2="${x(b)-2}" y2="${y}" stroke="${c||'currentColor'}" stroke-width="1.3" marker-start="url(#ar)" marker-end="url(#ar)"/>`
-    +`<text x="${(x(a)+x(b))/2}" y="${y+17}" text-anchor="middle" font-size="${fs||13}" font-weight="700" fill="${c||'currentColor'}">${t}</text>`;
-  const defs=`<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9" fill="none" stroke="context-stroke" stroke-width="1.6"/></marker>
-    <pattern id="h1" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f4cfcf"/><line x1="0" y1="0" x2="0" y2="8" stroke="#222" stroke-width="1.4"/></pattern>
-    <pattern id="h2" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#f6df8e"/><line x1="0" y1="0" x2="0" y2="8" stroke="#222" stroke-width="1.4"/></pattern></defs>`;
-  // الماسورة
-  const th=34,y1=40;
-  let o=defs+`<text x="${W-pad}" y="${y1-12}" text-anchor="end" font-size="14" font-weight="800" fill="currentColor">الماسورة · ${f(T)} مم</text>`
-    +`<text x="${pad}" y="${y1-12}" font-size="13" font-weight="700" fill="currentColor">Ø${sel.bore}</text>`
-    +`<rect x="${x(0)}" y="${y1}" width="${tz*k}" height="${th}" fill="var(--c2)" stroke="#0007"/>`
-    +`<rect x="${x(tz)}" y="${y1}" width="${S*k}" height="${th}" fill="var(--c1)" stroke="#0007"/>`
-    +dim(y1+th+12,0,tz,f(tz))+(S?dim(y1+th+12,tz,T,'+'+f(S),'#b07a12'):'')
-    +dim(y1+th+46,0,T,'طول الماسورة = '+f(T)+' مم','#c2185b');
-  // العمود
-  const y2=y1+th+120,P=parts[sel.bore];
-  o+=`<text x="${W-pad}" y="${y2-30}" text-anchor="end" font-size="14" font-weight="800" fill="currentColor">العمود · ${f(R)} مم</text>`;
-  const bh=46,nh=36,yc=y2+bh/2;
-  if(P){
-    const A=+P.a[1],B=+P.b[1],D=+P.d[1],body=rz-A-B-D,BL=body+S;
-    const xs=[0,A,A+B,A+B+BL,R];
-    const seg=(i,h,fill)=>`<rect x="${x(xs[i])}" y="${yc-h/2}" width="${(xs[i+1]-xs[i])*k}" height="${h}" fill="${fill}" stroke="#222" stroke-width="1.5"/>`;
-    const lab=(i,t,c,y)=>`<text x="${(x(xs[i])+x(xs[i+1]))/2}" y="${y}" text-anchor="middle" font-size="12" font-weight="700" fill="${c}">${esc(t)}</text>`;
-    o+=seg(0,nh,'url(#h1)')+seg(1,nh,'#e4e4e4')+seg(2,bh,'#c3d8ee')+seg(3,nh,'url(#h2)')
-      +`<text x="${x(0)}" y="${y2+bh+90}" font-size="13" font-weight="800" fill="var(--mut)">ورا (الخلخلة)</text><text x="${x(R)}" y="${y2+bh+90}" text-anchor="end" font-size="13" font-weight="800" fill="var(--mut)">قدّام (السنّ الأمامي)</text>`+lab(0,P.a[0],'#c0392b',yc-nh/2-6)+lab(1,P.b[0],'currentColor',yc-nh/2-6)+lab(2,P.c[0]||'Ø'+f(rd),'#2f62a8',yc-bh/2-6)+lab(3,P.d[0],'#c0392b',yc-nh/2-6)
-      +dim(y2+bh+12,xs[0],xs[1],f(A))+dim(y2+bh+12,xs[1],xs[2],f(B))
-      +dim(y2+bh+12,xs[2],xs[3],S?f(body)+' + '+f(S)+' = '+f(BL):f(body),'#2f62a8')+dim(y2+bh+12,xs[3],xs[4],f(D))
-      +dim(y2+bh+50,0,R,(S?'الزيرو '+f(rz)+' + المشوار '+f(S)+' = ':'TOTAL ZERO = ')+f(R)+' مم','#c2185b');
-    if(body<0)o+=`<text x="${W/2}" y="${yc+5}" text-anchor="middle" font-size="13" font-weight="800" fill="#c0392b">الأطوال أكبر من زيرو العمود!</text>`;
-  }else{
-    o+=`<rect x="${x(0)}" y="${yc-nh/2}" width="${rz*k}" height="${nh}" fill="#c3d8ee" stroke="#222" stroke-width="1.5"/>`
-      +`<rect x="${x(rz)}" y="${yc-nh/2}" width="${S*k}" height="${nh}" fill="var(--c1)" stroke="#222" stroke-width="1.5"/>`
-      +`<text x="${x(rz/2)}" y="${yc-nh/2-6}" text-anchor="middle" font-size="12" font-weight="700" fill="#2f62a8">Ø${f(rd)}</text>`
-      +dim(y2+bh+12,0,rz,f(rz))+(S?dim(y2+bh+12,rz,R,'+'+f(S),'#b07a12'):'')
-      +dim(y2+bh+50,0,R,'طول العمود = '+f(R)+' مم','#c2185b');
-  }
-  const H=y2+bh+(P?100:80);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);svg.innerHTML=o;
-  // فورم أجزاء العمود
-  const pf=$('pform');if(pf&&pf.dataset.b!=String(sel.bore)){pf.dataset.b=sel.bore;const q=P||{a:['',''],b:['',''],c:['Ø'+f(rd),''],d:['','']};
-    pf.innerHTML=`<summary>${P?'عدّل':'دخّل'} أجزاء العمود لـ Ø${sel.bore}</summary>
-    <div class="row hd"><span></span><span class="rh">المقاس</span><span class="rh">الطول</span><span></span></div>
-    ${[['a','السنّ الخلفي'],['b','الخلخلة'],['c','النص (بدون مشوار)'],['d','السنّ الأمامي']].map(([k2,n])=>`<div class="row"><label>${n}</label><input id="ps-${k2}" value="${esc(q[k2][0])}" placeholder="M20×1.5"><input id="pl-${k2}" type="number" inputmode="decimal" value="${k2==='c'?(P?f(rz-P.a[1]-P.b[1]-P.d[1]):''):esc(q[k2][1])}" ${k2==='c'?'readonly placeholder="تلقائي"':''}><span></span></div>`).join('')}
-    <p class="rh" style="text-align:start">النص بيتحسب لوحده = زيرو العمود من الجدول (${f(rz)}) − باقي الأجزاء، وهو الوحيد اللي بيطول مع المشوار</p>
-    <div class="acts"><button class="btn" id="psave">حفظ</button>${P?'<button class="btn sec" id="pdel">مسح</button>':''}</div>`;
-    pf.open=false;}
+function draw(z,S){
+  const svg=$('svg');if(!svg)return;
+  const W=svg.clientWidth||340,T=z+S,pad=14,k=(W-2*pad)/T,x=v=>pad+v*k,th=38,y=10;
+  const dim=(yy,a,b,t,c)=>`<line x1="${x(a)+2}" y1="${yy}" x2="${x(b)-2}" y2="${yy}" stroke="${c}" stroke-width="1.3" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="${(x(a)+x(b))/2}" y="${yy+17}" text-anchor="middle" font-size="13" font-weight="700" fill="${c}">${t}</text>`;
+  let o=`<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9" fill="none" stroke="context-stroke" stroke-width="1.6"/></marker></defs>`
+   +`<rect x="${x(0)}" y="${y}" width="${z*k}" height="${th}" fill="var(--c2)" stroke="#0007"/>`
+   +(S?`<rect x="${x(z)}" y="${y}" width="${S*k}" height="${th}" fill="var(--c1)" stroke="#0007"/>`:'')
+   +dim(y+th+12,0,z,'زيرو '+f(z),'currentColor')+(S?dim(y+th+12,z,T,'+'+f(S),'#b07a12'):'')
+   +dim(y+th+48,0,T,'طول الماسورة = '+f(T)+' مم','#c2185b');
+  const H=y+th+72;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('height',H);svg.innerHTML=o;
 }
-document.addEventListener('click',e=>{
-  if(e.target.id==='psave'){const o={};for(const k2 of['a','b','c','d']){const l=k2==='c'?'0':$('pl-'+k2).value.trim();if(l===''||!isFinite(+l))return;o[k2]=[$('ps-'+k2).value.trim(),+l]}
-    parts[sel.bore]=o;try{localStorage.setItem(PKEY,JSON.stringify(parts))}catch(e){};$('pform').dataset.b='';draw()}
-  if(e.target.id==='pdel'){delete parts[sel.bore];try{localStorage.setItem(PKEY,JSON.stringify(parts))}catch(e){};$('pform').dataset.b='';draw()}
-});
-const ro=new ResizeObserver(()=>draw());ro.observe($('out'));
+new ResizeObserver(()=>{const tb=table(),z=tb[curBore()];if(sel.brand&&z!=null)draw(z,sel.stroke)}).observe($('out'));
 
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-b],[data-s]');if(!t)return;
-  if(t.dataset.b)sel.bore=+t.dataset.b;
+  const t=e.target.closest('[data-brand],[data-t],[data-b],[data-s],[data-open]');if(!t)return;
+  if(t.dataset.brand!=null){location.hash=encodeURIComponent(t.dataset.brand);return}
+  if(t.dataset.open!=null){openDlg();return}
+  if(t.dataset.t!=null)sel.type[sel.brand]=t.dataset.t;
+  if(t.dataset.b)sel.bore[bk()]=+t.dataset.b;
   if(t.dataset.s)$('stroke').value=t.dataset.s;
   render();
 });
 $('stroke').addEventListener('input',render);
+$('back').onclick=()=>{if(history.length>1&&location.hash)history.back();else location.hash=''};
+addEventListener('hashchange',route);
 
-function buildForm(){
-  const rows=Object.keys(data).map(Number).sort((a,b)=>a-b).map(b=>[b,...data[b]]);
-  rows.push(['','','','']);
-  $('form').innerHTML=rows.map((r,i)=>`<div class="row">${r.map((v,j)=>`<input id="c-${i}-${j}" type="number" inputmode="decimal" value="${v}" aria-label="${['القطر','زيرو الماسورة','قطر العمود','زيرو العمود'][j]}">`).join('')}</div>`).join('');
+// ---- محرر الجدول ----
+function buildForm(extra){
+  const tb=table(),rows=Object.keys(tb).map(Number).sort((a,b)=>a-b).map(b=>[b,tb[b]]);
+  rows.push(['','']);if(extra)rows.push(['','']);
+  $('dttl').textContent=sel.brand+(types(sel.brand).length>1?' · '+curType():'');
+  $('form').innerHTML=rows.map((r,i)=>`<div class="row"><input id="c-${i}-0" type="number" inputmode="decimal" value="${r[0]??''}" aria-label="القطر"><input id="c-${i}-1" type="number" inputmode="decimal" value="${r[1]??''}" placeholder="—" aria-label="زيرو الماسورة"></div>`).join('');
+  const ts=types(sel.brand);
+  $('tacts').innerHTML=ts.map(x=>`<button class="btn ${x===curType()?'':'sec'}" data-dt="${esc(x)}">${esc(x)}</button>`).join('')
+    +(ts.length>1?`<button class="btn del" id="tdel">امسح النوع ${esc(curType())}</button>`:'');
 }
-$('edit').onclick=()=>{buildForm();$('dlg').showModal()};
-$('close').onclick=()=>$('dlg').close();
-$('save').onclick=()=>{
+function readForm(){
   const nd={};
   document.querySelectorAll('#form .row').forEach((row,i)=>{
-    const v=[0,1,2,3].map(j=>$(`c-${i}-${j}`).value.trim());
-    if(v.every(x=>x!==''&&isFinite(+x)))nd[+v[0]]=[+v[1],+v[2],+v[3]];
+    const b=$(`c-${i}-0`).value.trim(),z=$(`c-${i}-1`).value.trim();
+    if(b!==''&&isFinite(+b)&&+b>0)nd[+b]=(z!==''&&isFinite(+z))?+z:null;
   });
-  if(!Object.keys(nd).length)return;
-  data=nd;try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}
-  if(!data[sel.bore])sel.bore=+Object.keys(data)[0];
-  $('dlg').close();render();
+  return nd;
+}
+function openDlg(){buildForm();$('dlg').showModal()}
+$('edit').onclick=openDlg;
+$('close').onclick=()=>$('dlg').close();
+$('addrow').onclick=()=>{data[sel.brand][curType()]=readForm();buildForm(true)};
+$('save').onclick=()=>{data[sel.brand][curType()]=readForm();saveData();$('dlg').close();render()};
+$('reset').onclick=()=>{
+  if(!confirm('ترجّع جدول '+sel.brand+' كله (كل الأنواع) للأصل؟'))return;
+  data[sel.brand]=clone(DEFAULT[sel.brand]||{'عادي':blank()});saveData();buildForm();render()};
+$('dlg').addEventListener('click',e=>{
+  const b=e.target.closest('[data-dt]');
+  if(b){data[sel.brand][curType()]=readForm();sel.type[sel.brand]=b.dataset.dt;buildForm();render();return}
+  if(e.target.id==='tdel'){const t=curType();if(!confirm('تمسح النوع '+t+' وجدوله؟'))return;delete data[sel.brand][t];saveData();buildForm();render()}
+});
+$('tadd').onclick=()=>{
+  const n=$('tname').value.trim();if(!n)return;
+  data[sel.brand][curType()]=readForm();
+  if(!data[sel.brand][n])data[sel.brand][n]=blank();
+  sel.type[sel.brand]=n;$('tname').value='';saveData();buildForm();render();
 };
-$('reset').onclick=()=>{data=JSON.parse(JSON.stringify(DEFAULT));try{localStorage.removeItem(KEY)}catch(e){}buildForm();render()};
 
-render();
+route();
 if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 }
 </script>
