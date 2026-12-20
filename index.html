@@ -34,7 +34,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .brand:active{background:var(--g);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .types{display:flex;flex-wrap:wrap;gap:8px}
-.types .chip{padding:0 18px;flex:1 1 0}
+.types .chip{padding:0 18px;flex:1 1 auto;min-width:80px;white-space:nowrap}
 .chip{min-height:52px;border:1.5px solid var(--line);background:var(--card);border-radius:14px;font-size:19px;font-weight:700;direction:ltr}
 .chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
 .chip.ty[aria-pressed=true]{background:var(--c3);border-color:var(--c3)}
@@ -116,7 +116,7 @@ const blank=()=>Object.fromEntries(BORES.map(b=>[b,null]));
 // الماركة → النوع → {القطر: زيرو الماسورة}. null = لسه ما اتدخلش
 const DEFAULT={
   // XCPC SI و SC: الزيرو = C − 2×G من الكتالوج
-  XCPC:{SI:{32:39,40:47,50:45,63:58,80:58,100:66,125:68,160:80,200:78},SC:{32:38,40:38,50:38,63:41,80:41,100:42,125:39,160:50,200:50},DNC:blank()},
+  XCPC:{SI:{32:39,40:47,50:45,63:58,80:58,100:66,125:68,160:80,200:78},SC:{32:38,40:38,50:38,63:41,80:41,100:42,125:39,160:50,200:50},DNC:blank(),'بساتم ميكرو ألمونيوم':Object.fromEntries([16,20,25,32,40,50,63].map(b=>[b,null]))},
   YongYi:{'عادي':blank()},
   Pneumax:{'عادي':{32:44,40:47,50:47,63:49,80:56,100:58,125:70,160:82,200:82}},
   Shako:{'عادي':blank()},
@@ -132,6 +132,7 @@ let data,sel;
 try{data=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 data=Object.assign(clone(DEFAULT),data||{});
 // أي خانة فاضية عند المستخدم وليها رقم في الجدول الأصلي تتملي منه
+for(const b in DEFAULT)for(const t in DEFAULT[b])if(!data[b][t]&&!(localStorage.getItem('tubes-del-'+b+'|'+t)))data[b][t]=clone(DEFAULT[b][t]);
 for(const b in DEFAULT)for(const t in DEFAULT[b])if(data[b]?.[t])for(const d in DEFAULT[b][t])if(data[b][t][d]==null&&DEFAULT[b][t][d]!=null)data[b][t][d]=DEFAULT[b][t][d];
 try{sel=JSON.parse(localStorage.getItem(SKEY))}catch(e){}
 sel=Object.assign({brand:null,type:{},bore:{},stroke:100},sel||{});
@@ -234,7 +235,7 @@ $('reset').onclick=()=>{
 $('dlg').addEventListener('click',e=>{
   const b=e.target.closest('[data-dt]');
   if(b){data[sel.brand][curType()]=readForm();sel.type[sel.brand]=b.dataset.dt;buildForm();render();return}
-  if(e.target.id==='tdel'){const t=curType();if(!confirm('تمسح النوع '+t+' وجدوله؟'))return;delete data[sel.brand][t];saveData();buildForm();render()}
+  if(e.target.id==='tdel'){const t=curType();if(!confirm('تمسح النوع '+t+' وجدوله؟'))return;delete data[sel.brand][t];try{localStorage.setItem('tubes-del-'+sel.brand+'|'+t,'1')}catch(e){};saveData();buildForm();render()}
 });
 $('tadd').onclick=()=>{
   const n=$('tname').value.trim();if(!n)return;
