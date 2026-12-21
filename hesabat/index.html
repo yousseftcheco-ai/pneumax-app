@@ -53,6 +53,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .bar i{display:block;height:12px;border-radius:6px;background:#b83a2a;min-width:2px}
 .mp{display:flex;align-items:center;gap:8px}
 .mp button{min-width:44px;min-height:40px;border:1.5px solid var(--line);background:var(--card);border-radius:10px;font-weight:700}
+.row2{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.row2 b{font-size:19px}
+.mpb{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:40px;border:1.5px solid var(--line);background:var(--card);border-radius:10px;font-weight:700;color:inherit;text-decoration:none}
 .search{width:100%;font-size:16px;padding:12px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);margin-bottom:10px}
 nav{position:fixed;inset:auto 0 0 0;background:var(--bg);border-top:1.5px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 10px;color:var(--mut);text-decoration:none;font-size:13px;font-weight:600;min-height:60px}
@@ -151,10 +154,10 @@ function toast(msg){let t=document.querySelector('.toast');if(!t){t=document.cre
 let month=monKey(Date.now()),q='';
 function route(){
   const [v,arg]=decodeURIComponent(location.hash.slice(1)).split('/');
-  const view=['sales','cust','exp'].includes(v)?v:'home';
+  const view=['sales','cust','exp','day'].includes(v)?v:'home';
   document.querySelectorAll('nav a').forEach(a=>a.dataset.v===view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  $('back').hidden=!(view==='cust'&&arg);$('hact').hidden=true;
-  if(view==='home')home();else if(view==='sales')sales();else if(view==='exp')expenses();
+  $('back').hidden=!(view==='cust'&&arg||view==='day');$('hact').hidden=true;
+  if(view==='day')dayReport(/^\d{4}-\d\d-\d\d$/.test(arg||'')?arg:today());else if(view==='home')home();else if(view==='sales')sales();else if(view==='exp')expenses();
   else if(arg&&custById(arg))custPage(arg);else custList();
 }
 const setTitle=(t,s)=>$('ttl').innerHTML=esc(t)+'<small>'+(s||'')+'</small>';
@@ -173,6 +176,7 @@ function home(){
     <button class="btn big e" data-add="exp">+ مصروف</button>
     <button class="btn big d" data-add="pay">+ تحصيل</button>
   </div>
+  <a href="#day" class="btn big" style="display:flex;align-items:center;justify-content:center;margin-top:8px;text-decoration:none">تقفيل اليوم — الآجل والدرج والمصاريف</a>
   <h2>النهارده</h2>
   <div class="stats">
     <div class="stat wide"><span>الفلوس اللي المفروض في الدرج</span><b>${M(t.drawer)}</b><span>كاش ${money(t.cash)} + تحصيل ${money(t.paid)} − مصاريف ${money(t.exp)}</span></div>
@@ -219,6 +223,54 @@ function expenses(){
   $('main').innerHTML=monthBar()+`<div class="stats"><div class="stat wide" style="background:#b83a2a;border-color:#b83a2a"><span style="color:#ffe3de">مصاريف ${monName(month)}</span><b>${M(sum(xs))}</b></div></div>`
    +(byDay(xs,e=>`<button class="it" data-edit="exp:${e.id}"><span class="l"><span>${esc(e.cat)}</span><small>${esc(e.note||'')}${e.note?' · ':''}${tm(e.ts)}</small></span><b class="dn">${M(e.amount)}</b></button>`)
    ||`<p class="empty">مفيش مصاريف في ${monName(month)}.<br><button class="btn e" data-add="exp" style="margin-top:10px">+ سجّل مصروف</button></p>`);
+}
+// ---- تقفيل اليوم ----
+function dayData(k){
+  const on=x=>dayKey(x.ts)===k,t=totals(ts=>dayKey(ts)===k);
+  const group=(arr,keyOf)=>{const g={};arr.forEach(x=>{const n=keyOf(x);(g[n]??={n,sum:0,items:[]}).sum+=x.amount;g[n].items.push(x)});return Object.values(g).sort((a,b)=>b.sum-a.sum)};
+  const cname=id=>custById(id)?.name||'زبون ممسوح';
+  return {t,
+    credit:group(D.sales.filter(s=>s.cust&&on(s)),s=>cname(s.cust)),
+    paid:group(D.led.filter(l=>l.type==='pay'&&on(l)),l=>cname(l.cust)),
+    exp:group(D.exp.filter(on),e=>e.cat),
+    cashSales:D.sales.filter(s=>!s.cust&&on(s))};
+}
+function dayReport(k){
+  const {t,credit,paid,exp,cashSales}=dayData(k);
+  setTitle('تقفيل اليوم',esc(dayName(k)));
+  headerAct('ابعت التقفيل',()=>shareDay(k));
+  const prev=new Date(k+'T12:00');prev.setDate(prev.getDate()-1);const next=new Date(k+'T12:00');next.setDate(next.getDate()+1);
+  const sec=(title,cls,groups,empty,detail)=>`<h2><span>${title}</span><b class="${cls} num">${money(groups.reduce((a,g)=>a+g.sum,0))}</b></h2>`
+    +(groups.length?`<div class="list">${groups.map(g=>`<div class="it"><span class="l"><span>${esc(g.n)}</span>${detail?`<small>${esc(g.items.map(detail).filter(Boolean).join(' · '))}</small>`:''}</span><b class="${cls}">${M(g.sum)}</b></div>`).join('')}</div>`:`<p class="empty">${empty}</p>`);
+  $('main').innerHTML=`<h2><span></span><span class="mp"><a class="mpb" href="#day/${dayKey(prev)}" aria-label="اليوم اللي قبله">→</a><small>${esc(dayName(k))}</small>${k<today()?`<a class="mpb" href="#day/${dayKey(next)}" aria-label="اليوم اللي بعده">←</a>`:''}</span></h2>
+  <div class="stats">
+    <div class="stat"><span>إجمالي البيع</span><b class="up">${M(t.sales)}</b></div>
+    <div class="stat"><span>منه كاش</span><b>${M(t.cash)}</b></div>
+  </div>
+  ${sec('الآجل — مين خد',`debt`,credit,'مفيش آجل اليوم ده',s=>s.desc?s.desc+' '+money(s.amount):(credit.find(g=>g.items.includes(s)).items.length>1?money(s.amount):''))}
+  ${sec('اتحصّل من الآجل','up',paid,'محدش دفع من الآجل اليوم ده')}
+  ${sec('المصاريف','dn',exp,'مفيش مصاريف اليوم ده',e=>e.note)}
+  <h2>الحساب في الآخر</h2>
+  <div class="it" style="display:grid;gap:6px;justify-content:stretch">
+    <div class="row2"><span>كاش البيع</span><b>${M(t.cash)}</b></div>
+    <div class="row2"><span>+ التحصيل من الآجل</span><b class="up">${M(t.paid)}</b></div>
+    <div class="row2" style="border-top:1.5px solid var(--line);padding-top:6px"><span>إجمالي الدرج</span><b>${M(t.cash+t.paid)}</b></div>
+    <div class="row2"><span>− المصاريف الإجمالية</span><b class="dn">${M(t.exp)}</b></div>
+  </div>
+  <div class="stats"><div class="stat wide"><span>الباقي في الدرج</span><b>${M(t.drawer)}</b><span>والآجل اللي اتكتب النهارده ${money(t.credit)} على ${credit.length} ${credit.length===1?'زبون':'زباين'}</span></div></div>`;
+}
+function dayText(k){
+  const {t,credit,paid,exp}=dayData(k),L=[`تقفيل ${dayName(k)} (${k})`,'',`إجمالي البيع: ${money(t.sales)}`,`منه كاش: ${money(t.cash)}`];
+  if(credit.length){L.push('',`الآجل: ${money(t.credit)}`);credit.forEach(g=>L.push(`- ${g.n}: ${money(g.sum)}`))}
+  if(paid.length){L.push('',`اتحصّل من الآجل: ${money(t.paid)}`);paid.forEach(g=>L.push(`- ${g.n}: ${money(g.sum)}`))}
+  if(exp.length){L.push('',`المصاريف: ${money(t.exp)}`);exp.forEach(g=>L.push(`- ${g.n}: ${money(g.sum)}`))}
+  L.push('',`إجمالي الدرج: ${money(t.cash+t.paid)}`,`المصاريف الإجمالية: ${money(t.exp)}`,`الباقي: ${money(t.drawer)}`);
+  return L.join('\n');
+}
+function shareDay(k){
+  const txt=dayText(k);
+  if(navigator.share){navigator.share({text:txt}).catch(()=>{});return}
+  navigator.clipboard?.writeText(txt).then(()=>toast('اتنسخ — الصقه في واتساب'),()=>alert(txt))||alert(txt);
 }
 const monthBar=()=>`<h2><span></span><span class="mp"><button data-m="1" aria-label="الشهر اللي فات">→</button><small>${monName(month)}</small><button data-m="-1" aria-label="الشهر اللي بعده" ${month>=monKey(Date.now())?'disabled':''}>←</button></span></h2>`;
 
@@ -358,7 +410,7 @@ document.addEventListener('click',e=>{
   openForm(k==='led'?it.type:k,it);
 });
 $('dclose').onclick=()=>$('dlg').close();
-$('back').onclick=()=>location.hash='cust';
+$('back').onclick=()=>location.hash=location.hash.startsWith('#day')?'':'cust';
 addEventListener('hashchange',route);
 
 // ---- نسخة احتياطية ----
